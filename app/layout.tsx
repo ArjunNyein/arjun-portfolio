@@ -1,5 +1,6 @@
+import { JarvisCompanion } from "@/components/jarvis/jarvis-companion";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, siteUrl } from "@/lib/metadata";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/space-grotesk/wght.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
@@ -11,7 +12,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   ...pageMetadata("Arjun Nyein | Computer Science Portfolio", "Arjun Nyein is a Computer Science senior at UW–Parkside with experience in application development, data validation, automation, and campus IT. Graduating May 2027.", "/"),
-  metadataBase: new URL("https://arjun-portfolio-gray-five.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Arjun Nyein | Computer Science Portfolio", template: "%s | Arjun Nyein" },
   description: "Arjun Nyein is a Computer Science senior at UW–Parkside with experience in application development, data validation, automation, and campus IT. Graduating May 2027.",
 };
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </ApproachRevealProvider>
         <SiteFooter />
         <PointerRing />
+        <JarvisCompanion />
       </body>
     </html>
   );

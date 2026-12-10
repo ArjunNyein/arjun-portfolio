@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+export const siteUrl = "https://arjun-portfolio-gray-five.vercel.app";
+
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   return {
     title,

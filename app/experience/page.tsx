@@ -1,110 +1,44 @@
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-import { ArrowUpRight, BriefcaseBusiness, Building2, ChartNoAxesCombined, ClipboardCheck, Code2, Factory, GraduationCap, Headset, MapPin, UsersRound } from "lucide-react";
-import { PageIntro } from "@/components/site";
-import { SignalTrace } from "@/components/signal-trace";
-import { ProjectArt } from "@/components/project-art";
+import { ArrowRight, ArrowUpRight, Code2, Database, FileSpreadsheet, GraduationCap, Headset, MapPin, Network, ShieldCheck, UsersRound } from "lucide-react";
 import { experience, type Role } from "@/content/portfolio";
+import styles from "./experience.module.css";
 
-export const metadata = pageMetadata(
-  "Work Experience",
-  "Arjun Nyein’s work across Twin Disc, UW–Parkside campus technology and student support, and a HARIBO industry project.",
-  "/experience",
-);
-
-const employerStyles = [
-  { label: "Corporate IT internship", icon: Factory, accent: "text-mint" },
-  { label: "University employment", icon: GraduationCap, accent: "text-cloud" },
-  { label: "Industry partnership", icon: Building2, accent: "text-amber" },
-];
-
-const campusIcons = [Headset, BriefcaseBusiness, Code2, UsersRound];
+export const metadata = pageMetadata("Work Experience", "Arjun Nyein’s work across Twin Disc, UW–Parkside campus technology and student support, and a HARIBO industry project.", "/experience");
 
 function RoleHeading({ role }: { role: Role }) {
-  return (
-    <>
-      <h3 className="text-xl">{role.title}</h3>
-      <p className="mt-1 text-sm font-medium text-muted">{role.dates}</p>
-    </>
-  );
+  return <div className={styles.roleHeading}><h3>{role.title}</h3><p>{role.dates}</p></div>;
 }
-
+function Workflow({ label, steps }: { label: string; steps: string[] }) {
+  return <figure className={styles.workflow}><figcaption>{label}</figcaption><ol>{steps.map((step, i) => <li key={step}><span className={styles.flowIndex}>0{i + 1}</span><span>{step}</span>{i < steps.length - 1 && <ArrowRight size={18} aria-hidden="true" />}</li>)}</ol></figure>;
+}
+function Tools({ items }: { items: string[] }) {
+  return <ul className={styles.tools} aria-label="Technologies and tools">{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
+function Organization({ index }: { index: number }) {
+  return <div className={styles.organization}><p className={styles.kicker}>0{index + 1} / {['Industry', 'Campus technology', 'Industry collaboration'][index]}</p><h2>{experience[index].employer}</h2><p className={styles.location}><MapPin size={14} aria-hidden="true" />{experience[index].location}</p></div>;
+}
 export default function Experience() {
   const internship = experience[0].roles[0];
   const reporting = experience[2].roles[0];
-
-  return (
-    <>
-      <PageIntro label="Work experience" title="Where I’ve learned by doing." description="Experience building applications, validating data, automating workflows, and helping people solve technical problems." />
-      <section className="shell section-pad space-y-8" aria-label="Employers and roles">
-        {experience.map(({ employer, location, roles }, index) => {
-          const { label, icon: Icon, accent } = employerStyles[index];
-          return (
-            <article key={employer} className="card overflow-hidden">
-              <header className="group hero-surface relative isolate flex items-start justify-between gap-4 border-b border-steel bg-navy p-5 text-white sm:px-7 sm:py-6">
-                <div>
-                  <p className={`eyebrow ${accent}`}>0{index + 1} / {label}</p>
-                  <h2 className="mt-2 text-[27px] sm:text-[34px]">{employer}</h2>
-                  <p className="mt-2 flex items-center gap-2 text-sm text-cloud"><MapPin size={15} aria-hidden="true" /> {location}</p>
-                </div>
-                <SignalTrace className={`absolute right-7 bottom-2 -z-10 hidden w-44 opacity-25 sm:block ${accent}`} />
-                <Icon size={32} className={`mt-1 shrink-0 ${accent}`} aria-hidden="true" />
-              </header>
-              <div className="p-5 sm:p-7">
-                {index === 0 && (
-                  <>
-                    <RoleHeading role={internship} />
-                    <div className="mt-5 grid gap-4 md:grid-cols-2">
-                      {internship.highlights?.map(({ title, description, href }, highlight) => (
-                        <section key={title} className="card overflow-hidden bg-surface">
-                          {highlight < 2 ? <ProjectArt id={highlight === 0 ? "manufacturing-dashboard" : "ip-threat-assessment"} /> : (
-                            <div className="artboard bg-mist">
-                              <div className="art-frame grid w-full max-w-xs gap-2 border-line bg-white p-4 text-sm text-ink">
-                                {highlight === 2 ? <ClipboardCheck size={22} className="text-teal" aria-hidden="true" /> : <ChartNoAxesCombined size={22} className="text-teal" aria-hidden="true" />}
-                                <p className="font-bold">{highlight === 2 ? "Submission → Approval → Progress" : "QlikView → Validate → Power BI"}</p>
-                              </div>
-                            </div>
-                          )}
-                          <div className="p-4 sm:p-5">
-                            <h4 className="text-xl">{title}</h4>
-                            <p className="mt-2 text-sm text-muted">{description}</p>
-                            {href && <Link href={href} aria-label={`Explore ${title}`} className="inline-link mt-1">Explore project <ArrowUpRight size={14} aria-hidden="true" /></Link>}
-                          </div>
-                        </section>
-                      ))}
-                    </div>
-                  </>
-                )}
-                {index === 1 && (
-                  <ul className="grid gap-4 md:grid-cols-2">
-                    {roles.map((role, position) => {
-                      const RoleIcon = campusIcons[position];
-                      return (
-                        <li key={role.title} className="card bg-surface p-4 sm:p-5">
-                          <div className="mb-3 flex size-10 items-center justify-center rounded-lg bg-mist text-teal"><RoleIcon size={21} aria-hidden="true" /></div>
-                          <RoleHeading role={role} />
-                          <p className="mt-3 text-sm text-muted">{role.contributions.join(" ")}</p>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-                {index === 2 && (
-                  <div className="card grid items-center overflow-hidden bg-surface md:grid-cols-2">
-                    <ProjectArt id="haribo-reporting" />
-                    <div className="p-4 sm:p-5">
-                      <RoleHeading role={reporting} />
-                      <p className="mt-3 text-sm text-muted">{reporting.contributions.join(" ")}</p>
-                      <p className="mt-3 text-sm text-ink"><strong className="mr-2 inline-block rounded-md bg-sand px-2.5 py-1">~75%</strong> estimated reduction in report preparation time</p>
-                      {reporting.links?.map(({ label, href }) => <Link key={href} href={href} className="inline-link mt-1">{label} <ArrowUpRight size={14} aria-hidden="true" /></Link>)}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </article>
-          );
-        })}
+  const campusGroups = [
+    { title: 'Technology Support', icon: Headset, roles: [experience[1].roles[0]] },
+    { title: 'Campus Engagement', icon: Network, roles: [experience[1].roles[1]] },
+    { title: 'Teaching & Mentorship', icon: GraduationCap, roles: experience[1].roles.slice(2) },
+  ];
+  return <div className={styles.page}>
+    <h1 className="sr-only">Work experience</h1>
+    <article id="twin-disc" className={styles.industrial}><div className="shell">
+      <div className={styles.chapterTop}><Organization index={0} /><RoleHeading role={internship} /></div>
+      <div className={styles.industrialVisual}><div className={styles.impact}><UsersRound size={28} aria-hidden="true" /><strong>150+</strong><span>Employees served</span></div><div className={styles.pipelines}><Workflow label="Manufacturing / live displays" steps={['CSV data', 'Internal web display', 'Shop-floor employees']} /><Workflow label="Reporting / migration & validation" steps={['QlikView', 'Validation', 'Power BI']} /></div></div>
+      <section className={styles.compliance} aria-labelledby="compliance-title">
+        <div><p className={styles.kicker}>Featured initiative · AI-assisted workflow</p><h3 id="compliance-title">Ethics &amp; Compliance Tracker</h3><p>{internship.highlights?.[2].description}</p><Tools items={['Next.js', 'TypeScript']} /></div>
+        <div className={styles.complianceFlow}><Workflow label="Suggestions support review; approvals remain a separate step" steps={['Request submissions', 'AI-generated suggestions', 'Review and approvals', 'Progress tracking']} /></div>
       </section>
-    </>
-  );
+      <div className={styles.initiatives}>{internship.highlights?.filter((_, index) => index !== 2).map(({ title, description, href }, index) => {const Icon = [Database, ShieldCheck, Code2, Network][index]; return <section key={title}><div className={styles.moduleLabel}><Icon size={20} aria-hidden="true" /><span>0{index + 1} / Initiative</span></div><h3>{title}</h3><p>{description}</p>{href && <Link href={href} aria-label={`Explore ${title}`} className="inline-link">Explore project <ArrowUpRight size={14} aria-hidden="true" /></Link>}</section>;})}</div>
+      <Tools items={['Next.js', 'TypeScript', 'Excel', 'Power BI', 'Microsoft Fabric']} />
+    </div></article>
+    <article id="parkside" className={styles.campus}><div className="shell"><Organization index={1} /><div className={styles.campusGroups}>{campusGroups.map(({ title, icon: Icon, roles }) => <section className={styles.campusGroup} key={title}><div className={styles.theme}><Icon size={22} aria-hidden="true" /><h3>{title}</h3></div><div className={styles.campusRoles}>{roles.map(role => <section key={role.title}><RoleHeading role={role} /><p className={styles.description}>{role.contributions.join(' ')}</p></section>)}</div></section>)}</div><Tools items={['Ivanti', 'Active Directory', 'Handshake', 'CommonSpot', 'Java']} /></div></article>
+    <article id="haribo" className={styles.collaboration}><div className="shell"><Organization index={2} /><div className={styles.reportingLayout}><div><RoleHeading role={reporting} /><p className={styles.description}>{reporting.contributions.join(' ')}</p><p className={styles.reportMetric}><strong>~75%</strong> estimated reduction in report preparation time</p>{reporting.links?.map(({ label, href }) => <Link key={href} href={href} className="inline-link">{label}<ArrowUpRight size={14} aria-hidden="true" /></Link>)}<Tools items={['Java', 'Apache POI', 'Excel']} /></div><div className={styles.reportVisual}><div className={styles.sheets} aria-hidden="true">{[1,2,3].map(n=><div key={n}><FileSpreadsheet size={28}/><span>0{n}</span><i/><i/><i/></div>)}</div><Workflow label="Supply-chain reporting / consolidation" steps={['Raw Excel files', 'Java processing', 'Structured weekly report']} /><div className={styles.reportOutput} aria-hidden="true"><FileSpreadsheet size={24}/><span/><span/><span/><span/><span/><span/></div></div></div></div></article>
+  </div>;
 }
