@@ -13,24 +13,30 @@ const routes = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const dark = pathname === "/";
+  const dark = pathname === "/" || pathname === "/about";
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  const links = routes.map(({ href, label }) => {
+  const navClass = "nav-link relative inline-flex min-h-11 items-center rounded-md px-3 text-sm font-bold transition-colors";
+  const routeState = (href: string) => {
     const current = pathname === href;
-    const active = current || pathname.startsWith(`${href}/`);
-    const style = active
-      ? dark ? "bg-panel text-mint" : "bg-mist text-teal"
-      : dark ? "text-cloud hover:bg-panel" : "text-ink hover:bg-mist";
-
+    const active = current || (href !== "/" && pathname.startsWith(`${href}/`));
+    return {
+      current: current ? "page" as const : active ? "location" as const : undefined,
+      style: active
+        ? dark ? "bg-panel text-mint" : "bg-mist text-teal"
+        : dark ? "text-cloud hover:bg-panel" : "text-ink hover:bg-mist",
+    };
+  };
+  const links = routes.map(({ href, label }) => {
+    const state = routeState(href);
     return (
       <Link
         key={href}
         href={href}
         onClick={() => setOpen(false)}
-        aria-current={current ? "page" : active ? "location" : undefined}
-        className={`nav-link relative inline-flex min-h-11 items-center rounded-md px-3 text-sm font-bold transition-colors ${style}`}
+        aria-current={state.current}
+        className={`${navClass} ${state.style}`}
       >
         {label}
       </Link>
@@ -48,7 +54,7 @@ export function SiteHeader() {
       }}
     >
       <div className="shell flex min-h-[68px] items-center justify-between gap-3 py-3">
-        <Link href="/" aria-current={dark ? "page" : undefined} onClick={() => { setOpen(false); if (pathname === "/") window.scrollTo(0, 0); }} className="font-display text-xl font-bold">Home</Link>
+        <Link href="/" aria-current={routeState("/").current} onClick={() => { setOpen(false); if (pathname === "/") window.scrollTo(0, 0); }} className={`${navClass} ${routeState("/").style} -ml-3 font-display text-2xl! tracking-tight`}>Home</Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
           {links}
         </nav>

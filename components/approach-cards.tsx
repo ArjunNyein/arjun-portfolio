@@ -7,17 +7,17 @@ const steps = [
   {
     icon: Compass,
     title: "Understand the problem",
-    sentence: "I like learning how people currently do things before deciding what needs to change.",
+    sentence: "I take time to understand how a process currently works before deciding what could be improved.",
   },
   {
     icon: Code2,
     title: "Build something useful",
-    sentence: "I focus on making applications understandable and practical for the people who will use them.",
+    sentence: "I enjoy turning ideas into practical applications that are clear and easy for people to use.",
   },
   {
     icon: CheckCheck,
     title: "Check the details",
-    sentence: "I test my work, validate information, and make sure the finished result does what it should.",
+    sentence: "I test my work, validate information, and make sure the finished result does what it's supposed to.",
   },
 ];
 
@@ -48,7 +48,7 @@ export function ApproachCards() {
                 </span>
                 <span className="eyebrow flex items-center gap-2 text-teal">
                   <Check size={14} className="invisible group-aria-expanded:visible" aria-hidden="true" />
-                  Step 0{index + 1}
+                  Step <span className="approach-number">0{index + 1}</span>
                 </span>
               </span>
               <span id={titleId} className="mt-4 font-display text-[23px] leading-tight font-bold">{title}</span>

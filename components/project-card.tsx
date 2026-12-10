@@ -4,7 +4,7 @@ import { ProjectArt } from "@/components/project-art";
 import { ProjectPreview } from "@/components/project-preview";
 import type { Project } from "@/content/portfolio";
 
-export function ProjectCard({ project, index, featured = false, summary }: { project: Project; index?: number; featured?: boolean; summary?: string }) {
+export function ProjectCard({ project, index, featured = false, summary, caption, metric }: { project: Project; index?: number; featured?: boolean; summary?: string; caption?: string; metric?: { value: string; label: string } }) {
   const detailed = index !== undefined;
   const Heading = detailed ? "h2" : "h3";
 
@@ -16,6 +16,8 @@ export function ProjectCard({ project, index, featured = false, summary }: { pro
         <Heading className={`mt-2 ${featured ? "text-[32px] sm:text-[42px]" : "text-[25px] sm:text-[30px]"}`}>{project.title}</Heading>
         <p className="mt-2 text-muted">{summary ?? project.summary}</p>
         {detailed && <p className="mt-3 text-sm text-ink"><strong>My role</strong> · {project.role}</p>}
+        {metric && <p className="project-metric mt-4"><strong>{metric.value}</strong><span>{metric.label}</span></p>}
+        {caption && <p className="project-caption mt-3 text-sm text-muted">{caption}</p>}
         {detailed && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
             {project.stack.map((technology) => <li key={technology} className="tag">{technology}</li>)}

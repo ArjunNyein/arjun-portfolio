@@ -36,7 +36,7 @@
   .card { @apply min-w-0 rounded-2xl border border-line bg-white shadow-sm shadow-ink/5; }
   .tag { @apply rounded-md border border-line bg-mist px-2.5 py-1 text-xs leading-relaxed text-teal; }
   .action { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px] border px-3.5 py-2 text-sm font-bold leading-tight transition-colors; }
-  .inline-link { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-teal hover:underline underline-offset-4; }
+  .inline-link { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-teal underline-offset-4; }
 }
 
 dialog::backdrop { background: rgb(16 29 46 / 66%); }
@@ -205,3 +205,35 @@ dialog::backdrop { background: rgb(16 29 46 / 66%); }
     to { background-color: transparent; }
   }
 }
+
+/* A shared, paint-only underline for text CTAs, including button triggers. */
+.inline-link, .text-cta {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
+}
+.inline-link:focus-visible, .text-cta:focus-visible {
+  text-decoration-color: currentColor;
+}
+@media (hover: hover) {
+  .inline-link:hover, .text-cta:hover { text-decoration-color: currentColor; }
+}
+
+/* Readable secondary information and dependable keyboard targets. */
+.nav-link { font-size: .9375rem; }
+.tag, .eyebrow { font-size: .8125rem; }
+.inline-link, .action { font-size: .9375rem; }
+.artboard [class*="text-["], .artboard .text-xs { font-size: .8125rem; line-height: 1.6; }
+.artboard .art-frame { max-width: 100%; }
+.project-dialog { color: var(--color-ink); background: #fff; }
+.project-dialog p { line-height: 1.7; }
+.project-dialog .text-xs { font-size: .875rem; }
+.project-dialog .inline-link { color: var(--color-teal); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #126970; }
+main { overflow-wrap: break-word; }
+main button { min-height:44px; }
+main input:not([type="checkbox"]):not([type="radio"]), main select { min-height:44px; }
+main input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), main select { border-color:#718896; }
+.project-dialog .text-sm { font-size:.9375rem; }

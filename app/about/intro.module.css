@@ -1,0 +1,149 @@
+.intro { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 83% 48%, #193f4b44, transparent 48%), linear-gradient(125deg, #0b1120 15%, #102137 100%); color: #f3f7fa; border-bottom: 1px solid #233144; }
+.layout { max-width: 1360px; margin-inline: auto; padding: clamp(56px, 7vw, 100px) clamp(20px, 3.75vw, 48px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 76px); }
+.copy { min-width: 0; }
+.context { display: flex; align-items: center; gap: 10px; color: #64e8cb; font: 11px/1.6 var(--font-mono); letter-spacing: .06em; }
+.context > span { width: 20px; height: 1px; background: currentColor; flex-shrink: 0; }
+.copy h1 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.09; letter-spacing: -.055em; color: #f3f7fa; margin-block: 26px 32px; font-weight: 600; }
+.copy h1 span { color: #64e8cb; }
+.prose { max-width: 56ch; color: #b9c8d5; font-size: 16px; }
+.prose p { line-height: 1.8; }
+.prose p + p { margin-top: 22px; }
+.traits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.traits li { padding: 6px 10px; border: 1px solid #344a59; border-radius: 6px; color: #b7d6d1; font-size: 11px; line-height: 1.5; background: #142a33b3; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 26px; }
+.education { margin-top: 10px; color: #a9bdcb; font-size: 12px; }
+.portrait { position: relative; width: 100%; max-width: 464px; padding: 24px; justify-self: end; }
+.photo { position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 24px; background: #13243a; outline: 1px solid #64e8cb55; outline-offset: 0; box-shadow: 0 20px 60px #0003, 0 0 45px #64e8cb0b; }
+.connections { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #64e8cb; stroke-width: 1; opacity: .28; }
+.connections circle { fill: #64e8cb; stroke: none; }
+.frameCorner { position: absolute; width: 56px; height: 56px; right: 11px; bottom: 11px; border-right: 1px solid #64e8cb88; border-bottom: 1px solid #64e8cb88; border-bottom-right-radius: 22px; }
+@media (min-width: 1440px) { .copy h1 { font-size: 62px; } }
+@media (max-width: 767px) {
+  .layout { grid-template-columns: 1fr; gap: 28px; }
+  .copy h1 { font-size: clamp(35px, 7.4vw, 54px); }
+  .portrait { justify-self: center; max-width: 408px; }
+}
+@media (max-width: 360px) {
+  .context { font-size: 9px; gap: 7px; }
+  .copy h1 { font-size: 33px; }
+  .prose { font-size: 15px; }
+}
+
+.links :global(.inline-link) { color: #64e8cb; }
+.portrait::before { content: ""; position: absolute; inset: -12%; z-index: -1; background: radial-gradient(ellipse, #64e8cb1a, transparent 67%); pointer-events: none; }
+:global(body):has(.intro) > :global(header) { background: #0b1120; border-bottom: 1px solid #233144; }
+:global(body):has(.intro) > :global(header .shell) { max-width: 1536px; padding-inline: clamp(22px, 5vw, 88px); }
+:global(body):has(.intro) > :global(header nav a[aria-current]) { color: #64e8cb; }
+
+/* About shares the workshop backdrop, while keeping its portrait-led composition. */
+.approach { background: radial-gradient(ellipse at 8% 10%, #dcefed80, transparent 55%), radial-gradient(#326d7020 .65px, transparent .65px), #f3f7fa; background-size: auto, 22px 22px, auto; border-bottom: 1px solid #dae6e9; }
+.approach :global(.card) { border-color: #ccdfdf; box-shadow: 0 4px 16px #0b253907; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.approach :global(.approach-card) { background-image: linear-gradient(145deg, #ffffff, #f5faf980); }
+.approach :global(.approach-card > span:first-child > span:first-child) { border-color: #c2dedb; box-shadow: inset 0 1px 0 #fff8; }
+.approach :global(.approach-card[aria-expanded="true"]) { background-image: linear-gradient(145deg, #eef8f5, #e6f1f3); }
+.approach :global(.approach-card:focus-visible) { outline: 2px solid #087b7e; outline-offset: -5px; }
+.outside { background: radial-gradient(ellipse at 95% 20%, #fff9e9b0, transparent 60%), linear-gradient(110deg, #f4e9d7, #f8efdf); border-block: 1px solid #e6dac6; }
+.outside > div { column-gap: clamp(24px, 4vw, 56px); padding-block: 36px; }
+.outside p { max-width: 68ch; line-height: 1.8; }
+.outside :global(.hobby-tile) { min-width: 82px; border-color: #d9ccb4; border-radius: 16px; background: #fffaf080; box-shadow: inset 0 1px 0 #fff9; padding: 16px 12px; transition: border-color 180ms ease, background-color 180ms ease; }
+.toolbox { background: radial-gradient(ellipse at 85% 10%, #deeeed55, transparent 60%); }
+.toolbox ul { gap: 12px; padding-block: 8px; }
+.toolbox :global(.tag) { border: 1px solid #cddfdf; border-radius: 9px; background: linear-gradient(140deg, #fff, #eff6f6); color: #264a53; padding: 9px 14px; box-shadow: 0 2px 4px #17343b04; transition: border-color 180ms ease, background-color 180ms ease; }
+.aiPanel { position: relative; overflow: hidden; border: 1px solid #2a4c58; background: radial-gradient(ellipse at 100% 0, #245e6040, transparent 65%), #101e30; box-shadow: 0 6px 22px #0b11200b; }
+.aiPanel h3 { color: #f3f7fa; }
+.aiPanel p { color: #b9cbd7; line-height: 1.8; }
+.aiPanel > svg { color: #64e8cb; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .approach :global(.card:hover) { transform: translateY(-3px); border-color: #7cb8b0; box-shadow: 0 8px 24px #0b25390c; }
+  .outside :global(.hobby-tile:hover) { background: #fffaf0; border-color: #9fbdb2; }
+  .toolbox :global(.tag:hover) { border-color: #77aaa5; background: #e8f4f1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approach :global(.card), .outside :global(.hobby-tile), .toolbox :global(.tag) { transition: none; }
+}
+
+/* Connected process and grouped toolkit: editorial structure, existing interactions. */
+.approach > div { padding-block: clamp(48px, 6vw, 80px); }
+.approach ol { position: relative; isolation: isolate; gap: 24px; margin-top: 36px; }
+.approach ol::before { content: ""; position: absolute; z-index: -1; left: 24px; top: 24px; bottom: 24px; width: 1px; background: #9fc6c2; }
+.approach :global(.card) { position: relative; background: #fafdfe; border-radius: 20px; }
+.approach :global(.approach-card) { min-height: 292px; padding: clamp(24px, 2.5vw, 32px); border-radius: 20px; }
+.approach :global(.approach-number) { font: 500 34px/1 var(--font-display); letter-spacing: -.05em; color: #387d7b; }
+.approach :global(.approach-card > span:first-child > span:first-child) { width: 48px; height: 48px; border-radius: 14px; }
+.outside :global(.hobby-tile) { transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
+.toolbox { background: radial-gradient(ellipse at 90% 0, #d9ecec90, transparent 60%), #edf3f7; border-top: 1px solid #d9e4e8; }
+.toolboxLayout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); align-items: start; margin-top: 32px; }
+.categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
+.category { min-width: 0; padding-top: 16px; border-top: 1px solid #bcd3d6; }
+.category h3 { color: #47626d; font: 500 11px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .055em; }
+.category ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0; }
+.category :global(.tag) { padding: 7px 11px; font-size: 13px; line-height: 1.5; }
+.aiPanel { display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 2.5vw, 32px); border-radius: 20px; }
+.aiPanel > svg { width: 42px; height: 42px; padding: 10px; border: 1px solid #416363; border-radius: 12px; background: #64e8cb0d; }
+.aiPanel h3 { font-size: 20px; line-height: 1.3; }
+.aiPanel p { margin-top: 14px; font-size: 14px; }
+@media (min-width: 768px) {
+  .approach ol::before { left: 32px; right: 32px; top: 54px; bottom: auto; height: 1px; width: auto; }
+}
+@media (max-width: 959px) {
+  .toolboxLayout { grid-template-columns: 1fr; }
+  .aiPanel { max-width: none; }
+}
+@media (max-width: 539px) {
+  .categories { grid-template-columns: 1fr; gap: 20px; }
+  .approach :global(.approach-card) { min-height: 260px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .outside :global(.hobby-tile:hover) { transform: translateY(-3px); box-shadow: 0 5px 12px #735e1310; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outside :global(.hobby-tile) { transition: none; }
+}
+
+/* Navy process centerpiece within the existing light chapter. */
+.approach { background-color:#edf4f7; }
+.approach :global(.card) { background:#101e30; border-color:#39cdbb55; box-shadow:0 4px 18px #101e3010; }
+.approach :global(.approach-card),.approach :global(.approach-card[aria-expanded="true"]) { background:radial-gradient(ellipse at 100% 0,#39cdbb0c,transparent 65%),#101e30; color:#edf4f7; }
+.approach :global(.approach-card > span:first-child > span:first-child) { background:#39cdbb10; border-color:#39cdbb55; color:#39cdbb; box-shadow:inset 0 1px 0 #39cdbb12; }
+.approach :global(.approach-card[aria-expanded="true"] > span:first-child > span:first-child) { background:#39cdbb22; color:#39cdbb; }
+.approach :global(.approach-number) { color:#39cdbb; font-size:40px; }
+.approach :global(.eyebrow),.approach :global(.approach-prompt) { color:#39cdbb; }
+.approach :global(.approach-reveal) { color:#cfdee7; }
+.approach :global(.approach-card > span:last-child) { border-color:#39cdbb30; }
+.approach :global(.approach-card:focus-visible) { outline-color:#39cdbb; }
+.approach ol::before { background:#39cdbb80; }
+.outside { background:radial-gradient(ellipse at 100% 0,#fff8ed90,transparent 65%),linear-gradient(110deg,#f4e8d5,#f8efdf); }
+.outside .lifeLabel { font:10px/1.6 var(--font-mono); letter-spacing:.09em; color:#4c6665; margin-bottom:10px; }
+.outside :global(.hobby-tile) { border-color:#b9b9a777; background:#fffaf080; }
+.outside :global(.hobby-tile svg) { width:28px; height:28px; padding:3px; box-sizing:content-box; border-radius:10px; background:#101e3006; color:#236b65; }
+.toolbox { background:linear-gradient(#39cdbb07 1px,transparent 1px),linear-gradient(90deg,#39cdbb07 1px,transparent 1px),radial-gradient(ellipse at 95% 0,#39cdbb0a,transparent 60%),#edf4f7; background-size:40px 40px,40px 40px,auto,auto; }
+.category { position:relative; border-color:#bfd4d9; }
+.category::before { content:""; position:absolute; top:-1px; left:0; width:36px; height:2px; background:#39cdbb; }
+.category :global(.tag) { background:#f7fbfc; border-color:#c7dcde; box-shadow:0 1px 3px #101e3005; }
+.aiPanel { border-color:#39cdbb66; background:radial-gradient(ellipse at 100% 0,#39cdbb18,transparent 70%),#101e30; box-shadow:0 5px 20px #101e300c; }
+.aiPanel > svg { color:#39cdbb; border-color:#39cdbb55; background:#39cdbb0c; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .approach :global(.card:hover) { border-color:#39cdbb; box-shadow:0 8px 24px #101e3015,0 0 14px #39cdbb10; }
+  .category :global(.tag:hover) { border-color:#39cdbb; background:#e7f5f2; }
+}
+
+
+.page { position:relative; isolation:isolate; overflow:clip; background:#edf4f7; }
+.page > div:first-child { z-index:1; }
+.page > div:first-child > div:not(:last-child),.page > div:first-child > svg { opacity:.12; }
+.approach :global(.card) { background:#fafdfe; border-color:#bdd6d7; }
+.approach :global(.approach-card),.approach :global(.approach-card[aria-expanded="true"]) { background:linear-gradient(145deg,#ffffff,#eaf4f5); color:#253b48; }
+.approach :global(.approach-number),.approach :global(.eyebrow),.approach :global(.approach-prompt) { color:#187c78; }
+.approach :global(.approach-reveal) { color:#344e5e; }
+.approach :global(.approach-card > span:first-child > span:first-child),.approach :global(.approach-card[aria-expanded="true"] > span:first-child > span:first-child) { background:#deefee; color:#187c78; border-color:#b9d7d4; }
+
+.context,.traits li,.education,.outside .lifeLabel,.category h3 { font-size:.8125rem; line-height:1.7; }
+.prose,.outside p { font-size:1rem; line-height:1.7; }
+.category :global(.tag) { font-size:.875rem; }
+.aiPanel p { font-size:1rem; line-height:1.7; }
+.approach :global(.approach-reveal),.approach :global(.approach-prompt) { font-size:.9375rem; line-height:1.7; }
+.approach :global(.approach-card) { min-height:320px; }
+.outside :global(.hobby-tile) { font-size:.875rem; }
+@media(max-width:360px) { .context { font-size:.8125rem; } .prose { font-size:1rem; } }
+.intro { background-color:#101e30; }
+.aiPanel { background-color:#101e30; }
