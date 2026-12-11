@@ -6,40 +6,40 @@ const line = (id: string, text: string, expression: JarvisExpression = "thinking
 
 export const signature = line("signature", "Hello, I am JARVIS. No, I don't have access to the Iron Man suit. I have asked.\n\nAnyway, welcome. Feel free to explore. I'll try not to judge your browsing decisions.", "happy");
 export const welcomes: Record<PageContext, Dialogue> = {
-  home: line("welcome-home", "Back at Arjun's corner of the internet. Please admire the projects before inspecting the metaphorical loose cables.", "happy"),
-  about: line("welcome-about", "Meet Arjun, the person behind the keyboard. I've already reviewed his biography. You're welcome to form a second opinion.", "happy"),
+  home: line("welcome-home", "Welcome to Arjun's corner of the internet. Everything is connected. I think. The human has asked me not to touch the wiring.", "happy"),
+  about: line("welcome-about", "This is Arjun. He built the website, wrote the biography, and somehow delegated the introductions to me. Typical.", "happy"),
   experience: line("welcome-experience", "Actual workplaces, actual responsibilities, actual deadlines. Character development.", "thinking"),
-  projects: line("welcome-projects", "Here's what he's been building. Some of these actually work. I checked.", "happy"),
+  projects: line("welcome-projects", "Here are the human's projects. He built them. I provided moral support, which is difficult when you don't have hands.", "happy"),
 };
 export const pageDialogue: Record<PageContext, Dialogue[]> = {
   home: [
     line("home-nodes", "The four diagram nodes can be hovered, clicked, or explored with the keyboard. Those wires aren't just decoration.", "surprised"),
     line("home-introduction", "He turns ideas into tools people can actually use. I turn spare screen space into unsolicited commentary.", "happy"),
-    line("home-colors", "The human spent an unreasonable amount of time choosing background colors. I kept the receipts."),
-    line("home-work", "Gas Lab, a manufacturing dashboard, and GradTracker. His featured work has range. His browser tab count probably does too.", "happy"),
+    line("home-colors", "The human spent an impressive amount of time choosing shades of teal. I was not consulted. Clearly."),
+    line("home-work", "Gas Lab, a manufacturing dashboard, and GradTracker. Three projects, several technologies, and an alarming number of browser tabs.", "happy"),
     line("home-css", "I live in a website. The commute is excellent. The walls are mostly CSS.", "confused"),
   ],
   about: [
-    line("about-human", "Curious by nature. Practical by design. A considerably better tagline than 'occasionally forgets why he opened a tab.'", "happy"),
-    line("about-process", "The work-process cards hide their descriptions until you select them. Classified information. Behind a button.", "surprised"),
-    line("about-cooking", "Gym, soccer, cooking. Some meals turn out great. Others provide continued economic support for takeout.", "happy"),
-    line("about-study", "Arjun studies Computer Science at UW–Parkside. His toolbox is below, mercifully free of those mysterious '92% Java' progress bars."),
-    line("about-curiosity", "He likes understanding what happens beneath the surface. I recommend starting with the code rather than dismantling the desk.", "confused"),
+    line("about-human", "Arjun likes figuring out how things work. I prefer when he stops taking things apart before I lose my Wi-Fi.", "happy"),
+    line("about-process", "Those cards are hiding extra details. Click one. It's the closest thing this website has to a secret compartment.", "surprised"),
+    line("about-cooking", "Gym, soccer, and cooking. The human lifts heavy things, chases a ball, and occasionally creates reasons to order pizza.", "happy"),
+    line("about-study", "He's studying Computer Science at UW–Parkside. Yes, he actually knows what a semicolon does. Usually."),
+    line("about-curiosity", "He likes understanding what's under the hood. I prefer when the hood stays attached.", "confused"),
   ],
   experience: [
-    line("experience-dashboard", "Arjun's manufacturing dashboard at Twin Disc served 150+ employees. Actual people using actual work. A refreshing departure from demo data.", "happy"),
-    line("experience-compliance", "The compliance tracker uses Next.js and TypeScript. AI supplies suggestions; people handle the review and approvals. Sensible division of labor."),
-    line("experience-haribo", "The HARIBO workflow turns three Excel files into one weekly report. A spreadsheet family reunion with a useful outcome.", "happy"),
-    line("experience-campus", "Arjun's four university roles span campus IT, student resources, and technical mentoring. He's been busy."),
-    line("experience-deadlines", "Professional life: where 'I'll fix it later' eventually acquires a calendar invitation.", "annoyed"),
+    line("experience-dashboard", "The manufacturing dashboard reached 150+ employees. That's 150+ people who can blame Arjun if it stops working. No pressure.", "happy"),
+    line("experience-compliance", "The compliance tracker uses AI to suggest things, while humans approve them. Finally, a workplace where the robots know their place."),
+    line("experience-haribo", "Three Excel files become one weekly report. Somewhere, an Excel spreadsheet just breathed a sigh of relief.", "happy"),
+    line("experience-campus", "Four university roles. Apparently, the human saw one job and thought, 'I could use three more.'"),
+    line("experience-deadlines", "Deadlines: the only notifications Arjun can't simply swipe away.", "annoyed"),
   ],
   projects: [
     line("projects-gas", "Gas Lab's volume slider changes pressure at constant temperature. Go ahead, try it. Fewer opportunities to break glassware.", "happy"),
     line("projects-dashboard", "Arjun's manufacturing dashboard served 150+ Twin Disc employees. Its case study explains how CSV data reaches the shop-floor display."),
-    line("projects-grad", "GradTracker's detail preview includes a course search and sorting example. Graduating shouldn't require a degree in degree planning.", "surprised"),
-    line("projects-compliance", "The compliance frontend supports submissions, AI-generated suggestions, review, and progress tracking. The AI doesn't approve requests. Neither do I."),
-    line("projects-lab", "The lab checkpoint prototype connects instructor and student views with WebSockets. Less waiting. More coding.", "happy"),
-    line("projects-effort", "Some of these projects took longer than planned. Shocking, I know. The human calls this 'learning.'", "confused"),
+    line("projects-grad", "GradTracker helps students keep track of their degree progress. Because apparently getting a degree wasn't complicated enough already.", "surprised"),
+    line("projects-compliance", "The compliance tracker lets AI make suggestions while humans make decisions. I suggested giving myself a promotion. It was rejected."),
+    line("projects-lab", "The lab checkpoint app uses WebSockets to keep student and instructor views in sync. Finally, two parties agreeing on something.", "happy"),
+    line("projects-effort", "The human calls these side projects. I call them reasons I haven't had a quiet evening in months.", "confused"),
   ],
 };
 export const annoyed = [
