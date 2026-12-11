@@ -107,7 +107,7 @@ export default function About() {
           </div>
         <div className={styles.aiPanel}>
           <Sparkles className="mt-0.5 shrink-0 text-teal" size={20} aria-hidden="true" />
-          <div><h3 className="text-lg">AI-assisted development</h3><p className="mt-1 text-sm text-muted">I use tools like ChatGPT, Codex, Claude, and Microsoft Copilot to brainstorm ideas, work through bugs, and review my code. I treat their suggestions as a starting point, then check the changes and test the result myself.</p></div>
+          <div><h3 className="text-lg">AI-assisted development</h3><p className="mt-1 text-sm text-muted">I use AI tools like ChatGPT, Codex, Claude, and Microsoft Copilot to explore ideas, plan solutions, understand unfamiliar concepts, and work through code. They help me implement features, troubleshoot issues, and refine applications. I guide the process, review the changes, understand the underlying logic, and test the results myself.</p></div>
         </div>
         </div>
         </div>
