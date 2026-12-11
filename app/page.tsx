@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Braces, FlaskConical, Layers3, MoveUpRight, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Braces, FlaskConical, Layers3, MoveUpRight } from "lucide-react";
 import { ProjectArt } from "@/components/project-art";
 import { ProjectPreview } from "@/components/project-preview";
 import { HeroBackground } from "@/components/home/hero-background";
@@ -74,9 +74,8 @@ export default function Home() {
           <div className={styles.bento}>
             <Link href="/projects" className={styles.buildTile}><span className={styles.tileLabel}>TECHNICAL PROJECTS <MoveUpRight size={20} aria-hidden="true" /></span><Braces size={46} strokeWidth={1} aria-hidden="true" /><h3>Under the hood.</h3><p>Applications, automation, integrations, and the engineering behind them.</p><span className={styles.tileBottom}>Browse projects →</span></Link>
             <Link href="/experience" className={styles.experienceTile}><span className={styles.tileLabel}>WORK EXPERIENCE <MoveUpRight size={20} aria-hidden="true" /></span><h3>Learning by doing.</h3><p>From campus IT to manufacturing and software development.</p><span className={styles.tileBottom}>View experience →</span></Link>
-            <a href="https://gaslab-chemistry.vercel.app/" target="_blank" rel="noopener noreferrer" className={styles.webTile} aria-label="Websites and personal creations — visit Gas Lab (opens in a new tab)"><span className={styles.tileLabel}>WEBSITES <MoveUpRight size={20} aria-hidden="true" /></span><h3>Made out of curiosity.</h3><p>Live websites, creative builds, and personal experiments.</p><span className={styles.tileBottom}>Visit Gas Lab ↗</span></a>
+            <a href="https://arjun-eportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" className={styles.webTile} aria-label="Visit my Parkside ePortfolio (opens in a new tab)"><span className={styles.tileLabel}>WEBSITES <MoveUpRight size={20} aria-hidden="true" /></span><h3>Made out of curiosity.</h3><p>Personal portfolios, creative builds, and websites I've brought to life.</p><span className={styles.tileBottom}>Visit my Parkside ePortfolio ↗</span></a>
             <Link href="/about" className={styles.aboutTile}><span className={styles.tileLabel}>ABOUT ME <MoveUpRight size={20} aria-hidden="true" /></span><h3>Beyond the keyboard.</h3><p>Who I am, how I work, and what I enjoy.</p><span className={styles.tileBottom}>Get to know me →</span></Link>
-            <div className={styles.nowTile}><span className={styles.tileLabel}><span className={styles.dot} /> CURRENTLY BUILDING</span><Sparkles size={25} aria-hidden="true" /><h3>Portfolio 2.0</h3><p>Making this website more personal, interactive, and useful.</p><span className={styles.tileBottom}>On the workbench</span></div>
           </div>
         </div>
       </section>
